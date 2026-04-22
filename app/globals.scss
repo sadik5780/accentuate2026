@@ -1,0 +1,503 @@
+/* ================================================================
+   ACCENTUATE — design system
+   Single SCSS file. Organised into:
+     1. Imports (fonts, leaflet)
+     2. Tokens (colours, type, space, breakpoints, mixins)
+     3. Reset + base
+     4. Typography
+     5. Layout helpers
+     6. Buttons
+     7. Forms
+     8. Site chrome — nav, nav overlay
+     9. Footer
+    10. Home — cinematic sections
+    11. Booking form
+    12. Shop / gift / outdoor / careers forms
+    13. Simple public pages (menu, academy, recipe, cms)
+    14. Admin — layout, tables, managers
+    15. Misc helpers
+   ================================================================ */
+
+/* ---------- 1. Imports — MUST come first ----------
+   Leaflet CSS is imported from the npm package in app/layout.js.
+   Fonts come via @import url() below, passed through as plain CSS. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap');
+
+/* ---------- 2. Tokens ---------- */
+$ink:    #111;
+$bone:   #f7f3ec;
+$cream:  #f1ead9;
+$sand:   #e6dcc3;
+$tan:    #b5a88a;
+$gold:   #b08a4a;
+$wine:   #5b1a2b;
+$white:  #fff;
+$mute:   rgba($ink, 0.6);
+$border: rgba($ink, 0.12);
+
+$font-serif:  'Cormorant Garamond', Georgia, serif;
+$font-sans:   'Inter', system-ui, sans-serif;
+$font-script: 'Pinyon Script', cursive;
+
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-pill: 999px;
+
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+@mixin media($bp) {
+  @if $bp == sm { @media (min-width: $bp-sm) { @content; } }
+  @else if $bp == md { @media (min-width: $bp-md) { @content; } }
+  @else if $bp == lg { @media (min-width: $bp-lg) { @content; } }
+  @else if $bp == xl { @media (min-width: $bp-xl) { @content; } }
+}
+
+@mixin container {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@mixin eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: rgba($ink, 0.7);
+}
+
+/* ---------- 3. Reset + base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; text-size-adjust: 100%; }
+
+body {
+  font-family: $font-sans;
+  font-size: 15px;
+  line-height: 1.55;
+  background: $bone;
+  color: $ink;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+input, select, textarea { font: inherit; color: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- 4. Typography ---------- */
+h1, h2, h3, h4, .serif { font-family: $font-serif; font-weight: 400; margin: 0; line-height: 1.15; }
+.script { font-family: $font-script; font-weight: 400; }
+.eyebrow { @include eyebrow; }
+.hairline { height: 1px; width: 48px; background: rgba($ink, 0.4); }
+
+/* ---------- 5. Layout helpers ---------- */
+.container-x { @include container; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.text-center { text-align: center; }
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  & > main { flex: 1; }
+}
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.6rem;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+  &[disabled] { opacity: 0.4; cursor: not-allowed; }
+}
+.btn--primary { background: $ink; color: $bone; &:hover { background: $wine; } }
+.btn--outline { background: transparent; color: $ink; border: 1px solid $ink; &:hover { background: $ink; color: $bone; } }
+.btn--ghost {
+  background: transparent; color: $bone; border: 1px solid rgba($bone, 0.8);
+  border-radius: $radius-pill;
+  padding: 0.85rem 1.75rem; font-size: 11px; letter-spacing: 0.3em;
+  &:hover { background: $bone; color: $ink; }
+}
+.btn--danger { background: transparent; color: $wine; border: 1px solid $wine; &:hover { background: $wine; color: $bone; } }
+.btn--block { width: 100%; }
+
+/* ---------- 7. Forms ---------- */
+.field { display: block; margin-bottom: 1.25rem; }
+.label { display: block; margin-bottom: 0.5rem; font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; color: rgba($ink, 0.7); }
+.input, .textarea, .select {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba($ink, 0.3);
+  padding: 0.75rem 0;
+  font-size: 15px;
+  color: $ink;
+  outline: none;
+  transition: border-color 0.2s;
+  &::placeholder { color: rgba($ink, 0.4); }
+  &:focus { border-bottom-color: $ink; }
+}
+.textarea { resize: vertical; min-height: 5rem; }
+.select { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23111' d='M6 8L0 0h12z'/></svg>"); background-repeat: no-repeat; background-position: right center; padding-right: 1rem; }
+
+.form-error { color: $wine; font-size: 14px; margin-top: 0.5rem; }
+
+/* ---------- 8. Site chrome — nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  color: $bone;
+  background: $ink;
+  &--overlay { position: fixed; left: 0; right: 0; background: rgba($ink, 0); transition: background 0.3s; backdrop-filter: blur(0); }
+  &--overlay.is-scrolled { background: rgba($ink, 0.85); backdrop-filter: blur(16px); }
+  &__bar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; @include media(md) { padding: 1rem 2rem; } }
+  &__hamburger {
+    display: flex; flex-direction: column; gap: 5px; padding: 0.5rem; margin-left: -0.5rem;
+    span { width: 24px; height: 1px; background: $bone; display: block; }
+  }
+  &__brand { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+  &__brand-name { font-family: $font-serif; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.35em; @include media(md) { font-size: 1.5rem; } }
+  &__brand-sub  { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4em; opacity: 0.7; margin-top: 0.25rem; }
+  &__spacer { width: 24px; height: 24px; }
+}
+
+.nav-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: $ink; color: $bone;
+  overflow: auto;
+  &__bar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; @include media(md) { padding: 1rem 2rem; } }
+  &__close { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; padding: 0.5rem; margin-left: -0.5rem; }
+  &__brand { font-family: $font-serif; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.35em; }
+  &__list { max-width: 48rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; @include media(md) { padding: 6rem 1.5rem; } }
+  &__item { margin-bottom: 1.75rem; }
+  &__link {
+    font-family: $font-serif; font-size: 2.5rem; line-height: 1; transition: color 0.2s;
+    @include media(md) { font-size: 4rem; }
+    &:hover { color: $gold; }
+  }
+  &__legal { margin-top: 4rem; }
+  &__legal-link { font-size: 11px; text-transform: uppercase; letter-spacing: 0.25em; color: rgba($bone, 0.6); &:hover { color: $bone; } display: inline-block; padding: 0.25rem 0; }
+}
+
+/* ---------- 9. Footer ---------- */
+.footer {
+  background: $sand;
+  color: $ink;
+  &__grid {
+    @include container; padding-top: 5rem; padding-bottom: 5rem;
+    display: grid; gap: 4rem;
+    @include media(lg) { grid-template-columns: 1fr 1.2fr; }
+  }
+  &__map-wrap { order: 2; @include media(lg) { order: 1; } }
+  &__map {
+    width: 100%; height: 360px; border: 1px solid $border; overflow: hidden;
+    @include media(md) { height: 460px; }
+  }
+  &__info { order: 1; @include media(lg) { order: 2; } }
+  &__brand-name { font-family: $font-serif; font-size: 2.25rem; text-transform: uppercase; letter-spacing: 0.15em; @include media(md) { font-size: 3rem; } }
+  &__brand-sub  { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4em; opacity: 0.6; margin-top: 0.5rem; }
+  &__facts { margin-top: 2.5rem; display: grid; gap: 2.5rem; @include media(sm) { grid-template-columns: 1fr 1fr; } }
+  &__facts-text { font-size: 15px; line-height: 1.6; }
+  &__hours-title { @include eyebrow; margin-bottom: 0.75rem; }
+  &__hours-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; font-size: 14px; }
+  &__hours-label { color: rgba($ink, 0.6); min-width: 80px; }
+  &__hours-value { text-align: right; }
+  &__caveat { margin-top: 1rem; font-size: 12px; font-style: italic; color: rgba($ink, 0.7); max-width: 20rem; }
+  &__emails { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 14px; a { text-decoration: underline; } }
+
+  &__bottom {
+    background: $ink; color: $bone;
+    &-inner { @include container; padding: 2.5rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: center; justify-content: space-between; @include media(md) { flex-direction: row; } }
+  }
+  &__legal { display: flex; gap: 1.25rem; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.8; }
+  &__socials { display: flex; gap: 1.25rem; a { color: inherit; opacity: 0.8; &:hover { opacity: 1; } svg { display: block; } } }
+  &__copy { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; }
+}
+
+/* ---------- 10. Home — cinematic sections ---------- */
+.cine {
+  position: relative; width: 100%;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 7rem 1.5rem;
+  background-size: cover; background-position: center;
+  color: $bone;
+  &--tall   { min-height: 90vh; }
+  &--medium { min-height: 70vh; }
+  &--left   { justify-content: flex-start; text-align: left; padding-left: 1.5rem; @include media(md) { padding-left: 6rem; } }
+  &--right  { justify-content: flex-end; text-align: right; padding-right: 1.5rem; @include media(md) { padding-right: 6rem; } }
+  &__inner { position: relative; z-index: 10; max-width: 48rem; }
+  &__eyebrow { font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; opacity: 0.8; margin-bottom: 1.25rem; }
+  &__heading { font-family: $font-serif; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.1; }
+  &__body    { margin-top: 1.5rem; font-size: 16px; line-height: 1.7; opacity: 0.9; max-width: 36rem; margin-inline: auto; @include media(md) { font-size: 17px; } }
+  &__cta-row { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+}
+
+.home-hero-script { font-family: $font-script; font-size: 4.5rem; margin-bottom: 1.5rem; @include media(md) { font-size: 6rem; } }
+.home-hero-hairline { height: 1px; width: 48px; background: rgba($bone, 0.7); margin: 0 auto 2.5rem; }
+
+.hero-slider {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 7rem 1.5rem;
+  color: $bone;
+  overflow: hidden;
+
+  &__slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0;
+    transition: opacity 1.4s ease-in-out;
+    will-change: opacity;
+    &.is-active { opacity: 1; }
+  }
+
+  &__content {
+    position: relative; z-index: 10;
+    max-width: 48rem;
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: 4rem;
+    left: 0; right: 0;
+    z-index: 10;
+    display: flex; justify-content: center; gap: 0.5rem;
+    @include media(md) { bottom: 5rem; }
+  }
+
+  &__dot {
+    height: 6px; width: 18px;
+    background: rgba($bone, 0.45);
+    border-radius: 999px;
+    border: 0; padding: 0; cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+    &:hover { background: rgba($bone, 0.7); }
+    &.is-active {
+      width: 40px;
+      background: $bone;
+    }
+  }
+}
+
+.home-chef {
+  position: relative; min-height: 100vh; display: flex; align-items: center;
+  padding: 6rem 1.5rem; background-size: cover; background-position: center; color: $bone;
+  &__grid { display: grid; gap: 2.5rem; width: 100%; max-width: 72rem; margin-inline: auto; @include media(md) { grid-template-columns: 1fr 1fr; } }
+  &__quote { font-family: $font-serif; font-style: italic; font-size: 1.5rem; line-height: 1.3; max-width: 28rem; @include media(md) { font-size: 1.875rem; } }
+  &__signature { font-family: $font-script; font-size: 2.25rem; margin-top: 2.5rem; opacity: 0.9; }
+}
+
+.home-crafted {
+  position: relative; min-height: 70vh; display: flex; align-items: center; justify-content: center;
+  background-size: cover; background-position: center; color: $bone; text-align: center;
+  &__script { font-family: $font-script; font-size: 3.75rem; @include media(md) { font-size: 4.5rem; } }
+  &__hairline { height: 1px; width: 48px; background: rgba($bone, 0.7); margin: 0 auto 1.5rem; }
+}
+
+/* ---------- 11. Booking form ---------- */
+.booking {
+  max-width: 42rem; margin-inline: auto;
+  &__steps { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 2.5rem; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; }
+  &__step  { display: flex; align-items: center; gap: 0.75rem; }
+  &__step-num { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba($ink, 0.3); color: rgba($ink, 0.4); }
+  &__step--done .booking__step-num { border-color: $ink; color: $ink; }
+  &__step--active .booking__step-num { background: $ink; color: $bone; border-color: $ink; }
+  &__step--active .booking__step-label { color: $ink; }
+  &__step-label { color: rgba($ink, 0.5); }
+  &__step-sep { width: 1.5rem; height: 1px; background: rgba($ink, 0.2); }
+
+  &__error { padding: 1rem; border: 1px solid rgba($wine, 0.4); background: rgba($wine, 0.05); color: $wine; font-size: 14px; margin-bottom: 1.5rem; }
+  &__section-title { font-family: $font-serif; font-size: 2rem; margin-bottom: 1rem; }
+  &__hint { font-size: 14px; color: rgba($ink, 0.6); }
+
+  &__slot-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  &__slot-btn {
+    padding: 0.75rem 1.25rem; border: 1px solid rgba($ink, 0.3); font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    &:hover { border-color: $ink; }
+    &.is-active { background: $ink; color: $bone; border-color: $ink; }
+    small { font-size: 11px; opacity: 0.6; margin-left: 0.5rem; }
+  }
+
+  &__count { display: flex; align-items: center; gap: 1rem; }
+  &__count-btn { width: 2.5rem; height: 2.5rem; border: 1px solid rgba($ink, 0.3); }
+  &__count-num { font-family: $font-serif; font-size: 1.875rem; width: 2.5rem; text-align: center; }
+
+  &__menu-list { display: grid; gap: 1rem; }
+  &__menu-card {
+    text-align: left; padding: 1.5rem; border: 1px solid rgba($ink, 0.2); width: 100%; background: transparent;
+    transition: border-color 0.2s, background 0.2s;
+    &:hover { border-color: rgba($ink, 0.6); }
+    &.is-active { border-color: $ink; background: $cream; }
+  }
+  &__menu-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  &__menu-name { font-family: $font-serif; font-size: 1.5rem; }
+  &__menu-desc { font-size: 14px; color: rgba($ink, 0.7); margin-top: 0.25rem; }
+  &__menu-price { font-family: $font-serif; font-size: 1.5rem; white-space: nowrap; }
+  &__menu-per { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba($ink, 0.5); text-align: right; }
+  &__courses { @include eyebrow; margin-top: 0.75rem; }
+
+  &__summary { margin-top: 2rem; padding: 1.5rem; background: $cream; border: 1px solid $border; }
+  &__summary-label { @include eyebrow; margin-bottom: 0.75rem; }
+  &__summary-row   { display: flex; justify-content: space-between; font-size: 14px; padding: 0.25rem 0; }
+  &__summary-total { border-top: 1px solid rgba($ink, 0.2); margin-top: 0.75rem; padding-top: 0.75rem; display: flex; justify-content: space-between; font-family: $font-serif; font-size: 1.25rem; }
+
+  &__actions { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; margin-top: 1.5rem; &.is-end { justify-content: flex-end; } }
+
+  &__success {
+    text-align: center; padding: 3rem 0;
+    h2 { font-family: $font-serif; font-size: 2.25rem; margin-bottom: 1rem; }
+    &-ref { font-family: $font-serif; font-size: 1.875rem; letter-spacing: 0.2em; margin-top: 0.5rem; }
+    &-note { color: rgba($ink, 0.6); margin-top: 1.5rem; font-size: 14px; max-width: 28rem; margin-inline: auto; }
+  }
+}
+
+/* ---------- 12. Small forms (shop / gift / outdoor / careers) ---------- */
+.form-card { max-width: 36rem; margin-inline: auto; }
+.form-stack > * + * { margin-top: 1.25rem; }
+.form-grid-2 { display: grid; gap: 1.25rem; @include media(md) { grid-template-columns: 1fr 1fr; } }
+.form-success { text-align: center; color: rgba($ink, 0.7); }
+
+/* shop */
+.shop-grid { display: grid; gap: 1.5rem; max-width: 72rem; margin-inline: auto; @include media(md) { grid-template-columns: repeat(2, 1fr); } @include media(lg) { grid-template-columns: repeat(3, 1fr); } }
+.shop-card { background: $cream; border: 1px solid $border; padding: 1.25rem; display: flex; flex-direction: column; }
+.shop-card__img { width: 100%; height: 14rem; object-fit: cover; margin-bottom: 1rem; }
+.shop-card__title { font-family: $font-serif; font-size: 1.5rem; }
+.shop-card__desc  { font-size: 14px; color: rgba($ink, 0.7); margin-top: 0.5rem; flex: 1; }
+.shop-card__meta  { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+.shop-card__price { font-family: $font-serif; font-size: 1.25rem; }
+.shop-card__cap   { @include eyebrow; }
+
+.modal-scrim { position: fixed; inset: 0; z-index: 50; background: rgba($ink, 0.6); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal { background: $bone; max-width: 28rem; width: 100%; padding: 2rem; border: 1px solid rgba($ink, 0.2); }
+.modal__head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+.modal__title { font-family: $font-serif; font-size: 1.5rem; }
+.modal__close { font-size: 1.5rem; color: rgba($ink, 0.5); line-height: 1; }
+
+.kv-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-top: 1px solid rgba($ink, 0.15); margin-top: 0.75rem; }
+.kv-label { color: rgba($ink, 0.6); }
+.kv-value { font-family: $font-serif; font-size: 1.25rem; }
+
+/* voucher amount selector */
+.amount-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.amount-btn { padding: 0.5rem 1rem; border: 1px solid rgba($ink, 0.3); font-size: 14px; background: transparent; &.is-active { background: $ink; color: $bone; border-color: $ink; } }
+.amount-input { width: 10rem; border-bottom: 1px solid rgba($ink, 0.3); padding: 0.5rem 0; background: transparent; outline: none; &:focus { border-bottom-color: $ink; } }
+
+/* ---------- 13. Public page shells ---------- */
+.page { padding-top: 5rem; padding-bottom: 5rem; }
+.page__header { text-align: center; margin-bottom: 3.5rem; }
+.page__eyebrow { @include eyebrow; color: rgba($ink, 0.6); letter-spacing: 0.35em; margin-top: 1.5rem; }
+.page__title   { font-family: $font-serif; font-size: clamp(2.25rem, 5vw, 3.125rem); margin-top: 1rem; }
+.page__lead    { color: rgba($ink, 0.7); max-width: 34rem; margin: 1rem auto 0; }
+
+.menu-grid { display: grid; gap: 1.5rem; max-width: 56rem; margin-inline: auto; @include media(md) { grid-template-columns: 1fr 1fr; } }
+.menu-card { background: $cream; padding: 2rem; border: 1px solid $border; }
+.menu-card__cover { width: 100%; height: 14rem; object-fit: cover; margin-bottom: 1.25rem; }
+.menu-card__head  { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
+.menu-card__title { font-family: $font-serif; font-size: 1.875rem; }
+.menu-card__price { font-family: $font-serif; font-size: 1.5rem; white-space: nowrap; text-align: right; }
+.menu-card__per   { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba($ink, 0.5); }
+.menu-card__desc  { color: rgba($ink, 0.7); margin-top: 1rem; font-size: 15px; line-height: 1.65; }
+
+.cms-body { max-width: 36rem; margin: 0 auto; font-size: 17px; line-height: 1.7; }
+.cms-body > * + * { margin-top: 1.5rem; }
+.cms-body h2 { font-family: $font-serif; font-size: 1.875rem; margin-top: 3rem; }
+.cms-body img { width: 100%; margin: 1.5rem 0; }
+.cms-body ul  { list-style: disc; padding-left: 1.5rem; }
+.cms-hero-img { width: 100%; max-height: 520px; object-fit: cover; margin-bottom: 3rem; }
+
+.academy-grid, .careers-list { display: grid; gap: 1.5rem; max-width: 56rem; margin-inline: auto; }
+.academy-grid { @include media(md) { grid-template-columns: 1fr 1fr; } @include media(lg) { grid-template-columns: repeat(3, 1fr); max-width: 72rem; } }
+.card-tile { background: $cream; padding: 1.5rem; border: 1px solid $border; }
+.card-tile__img { width: 100%; height: 13rem; object-fit: cover; margin-bottom: 1rem; }
+.card-tile__title { font-family: $font-serif; font-size: 1.5rem; }
+.card-tile__meta  { @include eyebrow; margin-top: 0.25rem; }
+.card-tile__body  { font-size: 14px; color: rgba($ink, 0.7); margin-top: 0.75rem; white-space: pre-line; }
+
+.recipe-grid { display: grid; gap: 2.5rem; @include media(md) { grid-template-columns: 1fr 1fr; } }
+.recipe-cover { width: 100%; max-height: 520px; object-fit: cover; margin-bottom: 2.5rem; }
+
+/* ---------- 14. Admin ---------- */
+.admin {
+  min-height: calc(100vh - 81px);
+  display: grid; grid-template-columns: 240px 1fr;
+  &__sidebar { background: $ink; color: $bone; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  &__brand { font-family: $font-serif; font-size: 1.5rem; margin-bottom: 1.5rem; }
+  &__nav-link { font-size: 14px; padding: 0.5rem 0.75rem; border-radius: 4px; &:hover { background: rgba($bone, 0.1); } }
+  &__footer { margin-top: auto; padding-top: 1.5rem; border-top: 1px solid rgba($bone, 0.2); }
+  &__footer-email { font-size: 12px; opacity: 0.6; margin-bottom: 0.5rem; }
+  &__signout { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba($bone, 0.8); &:hover { color: $bone; } }
+  &__main { padding: 2rem; overflow: auto; }
+
+  &__title { font-family: $font-serif; font-size: 2.25rem; margin-bottom: 1.5rem; }
+  &__subtitle { font-family: $font-serif; font-size: 1.5rem; margin-bottom: 1rem; }
+}
+
+.admin-stats { display: grid; gap: 1rem; margin-bottom: 2.5rem; @include media(md) { grid-template-columns: repeat(3, 1fr); } }
+.admin-stat { background: $cream; border: 1px solid $border; padding: 1.25rem; }
+.admin-stat__label { @include eyebrow; }
+.admin-stat__value { font-family: $font-serif; font-size: 1.875rem; margin-top: 0.5rem; }
+
+.admin-table-wrap { background: $white; border: 1px solid $border; overflow-x: auto; }
+.admin-table { width: 100%; font-size: 14px; border-collapse: collapse;
+  thead { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba($ink, 0.6); border-bottom: 1px solid $border; }
+  th, td { padding: 0.75rem; }
+  tbody tr { border-bottom: 1px solid rgba($ink, 0.06); }
+  &--top-align td, &--top-align th { vertical-align: top; }
+  .is-right { text-align: right; }
+}
+
+.pill { padding: 0.25rem 0.5rem; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; display: inline-block;
+  &--pending   { background: $sand; color: $ink; }
+  &--confirmed { background: $ink; color: $bone; }
+  &--cancelled { background: $wine; color: $bone; }
+  &--completed { background: $gold; color: $ink; }
+}
+
+.admin-filter { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+.admin-filter .input, .admin-filter .select { max-width: 12rem; }
+
+.link-btn { text-decoration: underline; font-size: 12px; background: transparent; }
+.link-btn--danger { color: $wine; }
+
+.admin-row-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.admin-form { display: grid; gap: 1.25rem; max-width: 42rem; }
+.admin-form--2 { @include media(md) { grid-template-columns: 1fr 1fr; } }
+
+.admin-booking-item { background: $white; border: 1px solid $border; margin-bottom: 0.75rem;
+  summary { cursor: pointer; padding: 1rem; display: grid; grid-template-columns: 120px 1fr 1fr 100px 120px 120px auto; gap: 0.75rem; align-items: center; list-style: none; &::-webkit-details-marker { display: none; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  }
+  &__body { padding: 1.25rem; border-top: 1px solid $border; display: grid; gap: 1.5rem; @include media(md) { grid-template-columns: 1fr 1fr; } }
+  &__kv { font-size: 14px; line-height: 1.75; }
+  &__kv-label { color: rgba($ink, 0.6); }
+  &__actions { grid-column: 1 / -1; }
+}
+
+.page-builder-block { display: block; width: 100%; text-align: left; padding: 1.5rem; border: 1px solid rgba($ink, 0.2); margin-bottom: 1rem;
+  &.is-active { border-color: $ink; background: $cream; }
+}
+
+/* ---------- 15. Misc ---------- */
+.section { padding: 5rem 0; }
+.stack > * + * { margin-top: 1rem; }
+.stack-lg > * + * { margin-top: 2rem; }
+.text-mute { color: rgba($ink, 0.6); }
+.text-error { color: $wine; }
+.spacer { height: 1rem; }
+.spacer-lg { height: 3rem; }
+
+/* Rounded variant handy for ghost buttons shown in reference (Atelier Moessmer) */
+.btn--rounded { border-radius: $radius-pill; }
